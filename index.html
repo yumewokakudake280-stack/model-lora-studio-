@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f7f5fa">
+  <title>Model & LoRA Studio</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <div class="brand">
+        <div class="brand-mark">M</div>
+        <div><strong>Model & LoRA</strong><span>STUDIO</span></div>
+      </div>
+      <div class="workspace-label">WORKSPACE</div>
+      <nav class="nav">
+        <button class="nav-item active" data-page="dashboard"><span>▦</span> ダッシュボード</button>
+        <button class="nav-item" data-page="library"><span>▤</span> モデル・LoRA管理</button>
+        <button class="nav-item" data-page="combinations"><span>◈</span> 組み合わせ管理</button>
+        <button class="nav-item" data-page="composer"><span>▧</span> 画像パネル作成</button>
+      </nav>
+      <div class="sidebar-bottom">
+        <div class="storage-note"><span class="dot"></span><div><b>ローカル保存</b><small>このブラウザ内に保存されます</small></div></div>
+        <button class="nav-item" data-page="settings"><span>⚙</span> 設定・バックアップ</button>
+      </div>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <div class="breadcrumb"><span>WORKSPACE</span><i>/</i><b id="breadcrumb-current">ダッシュボード</b></div>
+        <div class="top-actions"><span class="local-pill"><span class="dot"></span> PRIVATE WORKSPACE</span><div class="avatar">M</div></div>
+      </header>
+
+      <section class="page active" id="page-dashboard">
+        <div class="page-heading">
+          <div><p class="eyebrow">YOUR CREATIVE DATABASE</p><h1>おかえりなさい。</h1><p class="subheading">モデルとLoRAの組み合わせ、生成結果をまとめて管理しましょう。</p></div>
+          <button class="primary" data-goto="combinations">＋ 組み合わせを登録</button>
+        </div>
+        <div class="stats-grid">
+          <article class="stat-card"><div class="stat-icon purple">▤</div><span>登録モデル</span><strong id="stat-models">0</strong><small>MODELS</small></article>
+          <article class="stat-card"><div class="stat-icon pink">✧</div><span>登録LoRA</span><strong id="stat-loras">0</strong><small>LORAS</small></article>
+          <article class="stat-card"><div class="stat-icon blue">◈</div><span>組み合わせ</span><strong id="stat-combos">0</strong><small>COMBINATIONS</small></article>
+          <article class="stat-card"><div class="stat-icon green">▧</div><span>保存画像</span><strong id="stat-images">0</strong><small>IMAGES</small></article>
+        </div>
+        <div class="dashboard-grid">
+          <article class="panel">
+            <div class="panel-heading"><div><h2>最近の組み合わせ</h2><p>直近で登録・更新したデータ</p></div><button class="text-button" data-goto="combinations">すべて見る →</button></div>
+            <div id="recent-combos" class="recent-list"><div class="empty-state">まだ組み合わせがありません。最初のデータを登録しましょう。</div></div>
+          </article>
+          <article class="panel quick-panel">
+            <div class="panel-heading"><div><h2>クイックアクション</h2><p>よく使う機能へ</p></div></div>
+            <button class="quick-action" data-goto="library"><span class="quick-icon">＋</span><span><b>モデル・LoRAを登録</b><small>生成環境の基本データを追加</small></span><span class="chevron">›</span></button>
+            <button class="quick-action" data-goto="combinations"><span class="quick-icon pink-bg">◈</span><span><b>組み合わせを記録</b><small>設定と生成画像を保存</small></span><span class="chevron">›</span></button>
+            <button class="quick-action" data-goto="composer"><span class="quick-icon blue-bg">▧</span><span><b>情報パネルを作成</b><small>画像にモデル・LoRA情報を合成</small></span><span class="chevron">›</span></button>
+          </article>
+        </div>
+      </section>
+
+      <section class="page" id="page-library">
+        <div class="page-heading"><div><p class="eyebrow">ASSET LIBRARY</p><h1>モデル・LoRA管理</h1><p class="subheading">使用するモデルとLoRAを登録しておきましょう。</p></div></div>
+        <div class="tabs"><button class="tab active" data-tab="models">モデル <span id="model-count">0</span></button><button class="tab" data-tab="loras">LoRA <span id="lora-count">0</span></button></div>
+        <div class="toolbar"><div class="search-wrap">⌕ <input id="asset-search" placeholder="名前で検索"></div><button class="primary" id="add-asset">＋ 新規登録</button></div>
+        <div id="asset-list" class="asset-grid"></div>
+      </section>
+
+      <section class="page" id="page-combinations">
+        <div class="page-heading"><div><p class="eyebrow">COMBINATION ARCHIVE</p><h1>組み合わせ管理</h1><p class="subheading">どのモデルとLoRAで、どんな画像が生まれたかを記録。</p></div><button class="primary" id="add-combo">＋ 組み合わせを登録</button></div>
+        <div class="toolbar"><div class="search-wrap">⌕ <input id="combo-search" placeholder="モデル名・LoRA名・メモで検索"></div><select id="visibility-filter"><option value="">すべての公開区分</option><option value="公開可能">公開可能</option><option value="非公開">非公開</option><option value="検証中">検証中</option></select></div>
+        <div id="combo-list" class="combo-grid"></div>
+      </section>
+
+      <section class="page" id="page-composer">
+        <div class="page-heading"><div><p class="eyebrow">IMAGE PANEL CREATOR</p><h1>画像パネル作成</h1><p class="subheading">生成画像にモデル・LoRA情報を添えて、PNGで書き出せます。</p></div></div>
+        <div class="composer-layout">
+          <div class="panel composer-controls">
+            <h2>画像と表示内容</h2>
+            <label class="upload-zone" for="source-image"><span class="upload-symbol">＋</span><b>画像を選択</b><small>PNG / JPG / WEBP</small><input type="file" id="source-image" accept="image/*"></label>
+            <div class="field"><label>モデル名</label><input id="panel-model" list="model-options" placeholder="例：Kodo's Test models"><datalist id="model-options"></datalist></div>
+            <div class="field"><label>LoRA名</label><input id="panel-lora" list="lora-options" placeholder="例：黒猫 Girl LoRA"><datalist id="lora-options"></datalist></div>
+            <div class="field"><label>LoRA強度</label><input id="panel-strength" value="1.0" placeholder="例：1.0"></div>
+            <label class="check-row"><input type="checkbox" id="show-strength" checked> 強度を表示する</label>
+            <div class="field"><label>パネル見出し</label><input id="panel-heading" value="モデル / LoRA"></div>
+            <div class="field"><label>デザイン</label><select id="panel-theme"><option value="white">ホワイト</option><option value="soft">ソフトラベンダー</option><option value="dark">ダーク</option></select></div>
+            <div class="field"><label>配置</label><select id="panel-position"><option value="br">右下</option><option value="bl">左下</option><option value="tr">右上</option><option value="tl">左上</option></select></div>
+            <div class="field"><label>パネルサイズ</label><input type="range" id="panel-size" min="18" max="42" value="28"><small class="hint">スライダーでサイズを調整</small></div>
+            <button class="primary full" id="download-image">PNGを書き出す</button>
+          </div>
+          <div class="preview-wrap"><div class="preview-top"><b>PREVIEW</b><span id="preview-dimensions">画像未選択</span></div><div class="canvas-stage"><canvas id="preview-canvas" width="900" height="1100"></canvas><div id="canvas-placeholder">画像を選択すると<br>ここにプレビューが表示されます</div></div><p class="preview-caption">プレビューは実際の書き出し画像と同じレイアウトです。</p></div>
+        </div>
+      </section>
+
+      <section class="page" id="page-settings">
+        <div class="page-heading"><div><p class="eyebrow">DATA & PREFERENCES</p><h1>設定・バックアップ</h1><p class="subheading">大切なデータを定期的に書き出して保管してください。</p></div></div>
+        <div class="settings-grid">
+          <article class="panel"><div class="settings-icon">⇩</div><h2>バックアップを書き出す</h2><p>登録したモデル・LoRA・組み合わせ情報と画像データをJSONファイルにまとめます。</p><button class="primary" id="export-data">JSONをダウンロード</button></article>
+          <article class="panel"><div class="settings-icon">⇧</div><h2>バックアップを復元する</h2><p>以前に書き出したJSONバックアップを読み込みます。現在のデータに追加・統合します。</p><label class="secondary-button">JSONを選択<input type="file" id="import-data" accept=".json,application/json" hidden></label></article>
+          <article class="panel warning-panel"><div class="settings-icon">!</div><h2>データについて</h2><p>データはこのブラウザのIndexedDBに保存されます。ブラウザのデータ削除や端末変更に備え、バックアップを保管してください。</p></article>
+        </div>
+      </section>
+      <footer>MODEL & LoRA STUDIO <span>PERSONAL WORKSPACE</span></footer>
+    </main>
+  </div>
+
+  <dialog id="asset-dialog" class="modal"><form method="dialog" id="asset-form"><div class="modal-head"><div><p class="eyebrow">ASSET LIBRARY</p><h2 id="asset-dialog-title">新規登録</h2></div><button class="close" value="cancel">×</button></div><input type="hidden" id="asset-id"><input type="hidden" id="asset-type"><div class="field"><label>名前 *</label><input id="asset-name" required placeholder="モデル名 / LoRA名"></div><div class="field"><label>説明・補足</label><textarea id="asset-note" rows="3" placeholder="バージョン、配布元、特徴など"></textarea></div><div class="modal-actions"><button class="secondary-button" value="cancel">キャンセル</button><button class="primary" id="save-asset" value="default">保存</button></div></form></dialog>
+
+  <dialog id="combo-dialog" class="modal"><form method="dialog" id="combo-form"><div class="modal-head"><div><p class="eyebrow">COMBINATION ARCHIVE</p><h2>組み合わせを登録</h2></div><button class="close" value="cancel">×</button></div><input type="hidden" id="combo-id">
+    <div class="form-two"><div class="field"><label>モデル *</label><select id="combo-model" required></select></div><div class="field"><label>LoRA *</label><select id="combo-lora" required></select></div></div>
+    <div class="form-two"><div class="field"><label>LoRA強度</label><input id="combo-strength" placeholder="例：1.0"></div><div class="field"><label>公開区分</label><select id="combo-visibility"><option>検証中</option><option>公開可能</option><option>非公開</option></select></div></div>
+    <div class="form-two"><div class="field"><label>ステップ数</label><input id="combo-steps" placeholder="例：30"></div><div class="field"><label>CFG</label><input id="combo-cfg" placeholder="例：7"></div></div>
+    <div class="field"><label>フォルダ / 用途</label><input id="combo-folder" placeholder="例：プロット「冬の約束」用"></div>
+    <div class="field"><label>タグ（カンマ区切り）</label><input id="combo-tags" placeholder="例：銀髪, 淡色, お気に入り"></div>
+    <div class="field"><label>特記事項・メモ</label><textarea id="combo-note" rows="3" placeholder="サンプラー、顔の再現性、検証時の注意点など"></textarea></div>
+    <div class="field"><label>生成画像（複数選択可）</label><input id="combo-images" type="file" accept="image/*" multiple><div id="existing-images" class="existing-images"></div></div>
+    <div class="modal-actions"><button class="secondary-button" value="cancel">キャンセル</button><button class="primary" id="save-combo" value="default">保存</button></div>
+  </form></dialog>
+  <div id="toast" class="toast"></div>
+  <script src="app.js"></script>
+</body>
+</html>
