@@ -17,7 +17,7 @@
       <div class="workspace-label">WORKSPACE</div>
       <nav class="nav">
         <button class="nav-item active" data-page="dashboard"><span>▦</span> ダッシュボード</button>
-        <button class="nav-item" data-page="library"><span>▤</span> モデル・LoRA管理</button>
+        
         <button class="nav-item" data-page="combinations"><span>◈</span> 組み合わせ管理</button>
         <button class="nav-item" data-page="composer"><span>▧</span> 画像パネル作成</button>
       </nav>
@@ -39,9 +39,9 @@
           <button class="primary" data-goto="combinations">＋ 組み合わせを登録</button>
         </div>
         <div class="stats-grid">
-          <article class="stat-card"><div class="stat-icon purple">▤</div><span>登録モデル</span><strong id="stat-models">0</strong><small>MODELS</small></article>
-          <article class="stat-card"><div class="stat-icon pink">✧</div><span>登録LoRA</span><strong id="stat-loras">0</strong><small>LORAS</small></article>
-          <article class="stat-card"><div class="stat-icon blue">◈</div><span>組み合わせ</span><strong id="stat-combos">0</strong><small>COMBINATIONS</small></article>
+          <article class="stat-card"><div class="stat-icon purple">◈</div><span>登録組み合わせ</span><strong id="stat-combos">0</strong><small>COMBINATIONS</small></article>
+          <article class="stat-card"><div class="stat-icon pink">✧</div><span>使用モデル種類</span><strong id="stat-models">0</strong><small>MODELS</small></article>
+          <article class="stat-card"><div class="stat-icon blue">✧</div><span>使用LoRA種類</span><strong id="stat-loras">0</strong><small>LORAS</small></article>
           <article class="stat-card"><div class="stat-icon green">▧</div><span>保存画像</span><strong id="stat-images">0</strong><small>IMAGES</small></article>
         </div>
         <div class="dashboard-grid">
@@ -51,18 +51,11 @@
           </article>
           <article class="panel quick-panel">
             <div class="panel-heading"><div><h2>クイックアクション</h2><p>よく使う機能へ</p></div></div>
-            <button class="quick-action" data-goto="library"><span class="quick-icon">＋</span><span><b>モデル・LoRAを登録</b><small>生成環境の基本データを追加</small></span><span class="chevron">›</span></button>
+            
             <button class="quick-action" data-goto="combinations"><span class="quick-icon pink-bg">◈</span><span><b>組み合わせを記録</b><small>設定と生成画像を保存</small></span><span class="chevron">›</span></button>
             <button class="quick-action" data-goto="composer"><span class="quick-icon blue-bg">▧</span><span><b>情報パネルを作成</b><small>画像にモデル・LoRA情報を合成</small></span><span class="chevron">›</span></button>
           </article>
         </div>
-      </section>
-
-      <section class="page" id="page-library">
-        <div class="page-heading"><div><p class="eyebrow">ASSET LIBRARY</p><h1>モデル・LoRA管理</h1><p class="subheading">使用するモデルとLoRAを登録しておきましょう。</p></div></div>
-        <div class="tabs"><button class="tab active" data-tab="models">モデル <span id="model-count">0</span></button><button class="tab" data-tab="loras">LoRA <span id="lora-count">0</span></button></div>
-        <div class="toolbar"><div class="search-wrap">⌕ <input id="asset-search" placeholder="名前で検索"></div><button class="primary" id="add-asset">＋ 新規登録</button></div>
-        <div id="asset-list" class="asset-grid"></div>
       </section>
 
       <section class="page" id="page-combinations">
@@ -77,9 +70,8 @@
           <div class="panel composer-controls">
             <h2>画像と表示内容</h2>
             <label class="upload-zone" for="source-image"><span class="upload-symbol">＋</span><b>画像を選択</b><small>PNG / JPG / WEBP</small><input type="file" id="source-image" accept="image/*"></label>
-            <div class="field"><label>モデル名</label><input id="panel-model" list="model-options" placeholder="例：Kodo's Test models"><datalist id="model-options"></datalist></div>
-            <div class="field"><label>LoRA名</label><input id="panel-lora" list="lora-options" placeholder="例：黒猫 Girl LoRA"><datalist id="lora-options"></datalist></div>
-            <div class="field"><label>LoRA強度</label><input id="panel-strength" value="1.0" placeholder="例：1.0"></div>
+            <div class="field"><label>モデル名</label><input id="panel-model" placeholder="例：Kodo's Test models"></div>
+            <div class="field"><label>LoRA（1行に1つ）</label><textarea id="panel-loras" rows="5" placeholder="黒猫 Girl LoRA (1.0)&#10;Soft Skin LoRA (-0.3)"></textarea></div>
             <label class="check-row"><input type="checkbox" id="show-strength" checked> 強度を表示する</label>
             <div class="field"><label>パネル見出し</label><input id="panel-heading" value="モデル / LoRA"></div>
             <div class="field"><label>デザイン</label><select id="panel-theme"><option value="white">ホワイト</option><option value="soft">ソフトラベンダー</option><option value="dark">ダーク</option></select></div>
@@ -103,15 +95,14 @@
     </main>
   </div>
 
-  <dialog id="asset-dialog" class="modal"><form method="dialog" id="asset-form"><div class="modal-head"><div><p class="eyebrow">ASSET LIBRARY</p><h2 id="asset-dialog-title">新規登録</h2></div><button class="close" value="cancel">×</button></div><input type="hidden" id="asset-id"><input type="hidden" id="asset-type"><div class="field"><label>名前 *</label><input id="asset-name" required placeholder="モデル名 / LoRA名"></div><div class="field"><label>説明・補足</label><textarea id="asset-note" rows="3" placeholder="バージョン、配布元、特徴など"></textarea></div><div class="modal-actions"><button class="secondary-button" value="cancel">キャンセル</button><button class="primary" id="save-asset" value="default">保存</button></div></form></dialog>
-
   <dialog id="combo-dialog" class="modal"><form method="dialog" id="combo-form"><div class="modal-head"><div><p class="eyebrow">COMBINATION ARCHIVE</p><h2>組み合わせを登録</h2></div><button class="close" value="cancel">×</button></div><input type="hidden" id="combo-id">
-    <div class="form-two"><div class="field"><label>モデル *</label><select id="combo-model" required></select></div><div class="field"><label>LoRA *</label><select id="combo-lora" required></select></div></div>
-    <div class="form-two"><div class="field"><label>LoRA強度</label><input id="combo-strength" placeholder="例：1.0"></div><div class="field"><label>公開区分</label><select id="combo-visibility"><option>検証中</option><option>公開可能</option><option>非公開</option></select></div></div>
-    <div class="form-two"><div class="field"><label>ステップ数</label><input id="combo-steps" placeholder="例：30"></div><div class="field"><label>CFG</label><input id="combo-cfg" placeholder="例：7"></div></div>
+    <div class="field"><label>使用モデル *</label><input id="combo-model" required maxlength="160" placeholder="モデル名を入力"></div>
+    <div class="field"><div class="section-label-row"><label>使用LoRA（最大10個） *</label><span id="lora-counter" class="hint">1 / 10</span></div><div id="lora-rows"></div><button type="button" class="secondary-button add-lora-button" id="add-lora">＋ LoRAを追加</button></div>
+    <div class="form-two"><div class="field"><label>公開区分</label><select id="combo-visibility"><option>検証中</option><option>公開可能</option><option>非公開</option></select></div><div class="field"><label>ステップ数</label><input id="combo-steps" placeholder="例：30"></div></div>
+    <div class="field"><label>CFG</label><input id="combo-cfg" placeholder="例：7"></div>
     <div class="field"><label>フォルダ / 用途</label><input id="combo-folder" placeholder="例：プロット「冬の約束」用"></div>
     <div class="field"><label>タグ（カンマ区切り）</label><input id="combo-tags" placeholder="例：銀髪, 淡色, お気に入り"></div>
-    <div class="field"><label>特記事項・メモ</label><textarea id="combo-note" rows="3" placeholder="サンプラー、顔の再現性、検証時の注意点など"></textarea></div>
+    <div class="field"><label>特記事項・メモ</label><textarea id="combo-note" rows="3" placeholder="サンプラー、顔の再現性、モデル側の設定変更など"></textarea></div>
     <div class="field"><label>生成画像（複数選択可）</label><input id="combo-images" type="file" accept="image/*" multiple><div id="existing-images" class="existing-images"></div></div>
     <div class="modal-actions"><button class="secondary-button" value="cancel">キャンセル</button><button class="primary" id="save-combo" value="default">保存</button></div>
   </form></dialog>
